@@ -19,6 +19,7 @@ import {
   Repeat,
   ScanLine,
   UserPlus,
+  Users,
   Wallet,
   Wrench,
   type LucideIcon,
@@ -71,6 +72,7 @@ export const NAV_SECTIONS: Readonly<Record<Role, readonly NavSection[]>> = {
     {
       items: [
         { label: 'Check a pass', href: '/guard', icon: ScanLine, onPhone: true },
+        { label: 'Inside', href: '/guard/inside', icon: Users, onPhone: true },
         { label: 'My shifts', href: '/guard/duty', icon: CalendarClock, onPhone: true },
       ],
     },
