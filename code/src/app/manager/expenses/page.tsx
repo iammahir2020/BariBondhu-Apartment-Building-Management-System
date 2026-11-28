@@ -127,6 +127,57 @@ function categoryLabel(category: Category): string {
  * The Expenses page for the manager.
  * @returns The expense list and the form to record or change an expense.
  */
+/** The lines under an expense: the committee's reason, the expense it corrects, and the manager's edit note. */
+function ExpenseNotes({ row, corrected }: { row: ExpenseRow; corrected: ExpenseRow | undefined }) {
+  return (
+    <>
+      {row.status === 'Rejected' && row.decisionReason !== null && (
+        <div className="text-sm text-bad">Committee: &quot;{row.decisionReason}&quot;</div>
+      )}
+      {corrected !== undefined && (
+        <div className="text-sm text-muted-foreground">
+          Linked to &quot;{corrected.description}&quot;
+        </div>
+      )}
+      {row.editNote !== null && row.status === 'Waiting for approval' && (
+        <div className="text-sm text-muted-foreground">Note: {row.editNote}</div>
+      )}
+    </>
+  );
+}
+
+/** What the manager can do with an expense now: edit it, resubmit it, or add a correction. */
+function ExpenseAction({
+  row,
+  onChange,
+}: {
+  row: ExpenseRow;
+  onChange: (row: ExpenseRow, kind: 'edit' | 'resubmit' | 'correct') => void;
+}) {
+  if (row.status === 'Waiting for approval') {
+    return (
+      <Button variant="outline" size="sm" onClick={() => onChange(row, 'edit')}>
+        Edit
+      </Button>
+    );
+  }
+  if (row.status === 'Rejected') {
+    return (
+      <Button variant="outline" size="sm" onClick={() => onChange(row, 'resubmit')}>
+        Resubmit
+      </Button>
+    );
+  }
+  if (row.correctsExpenseId === null) {
+    return (
+      <Button variant="outline" size="sm" onClick={() => onChange(row, 'correct')}>
+        Add correction
+      </Button>
+    );
+  }
+  return null;
+}
+
 export default function ManagerExpensesPage() {
   const [expenses, setExpenses] = useState<ExpenseRow[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -215,8 +266,42 @@ export default function ManagerExpensesPage() {
       <h1 className="text-xl font-bold">Expenses</h1>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
-        <section className="flex flex-col gap-2">
-          <Card>
+        <section className="flex min-w-0 flex-col gap-2">
+          {/* Phones: one card per expense, so nothing scrolls sideways (NFR-23). Laptops: the table. */}
+          <ul className="flex flex-col gap-3 lg:hidden" aria-label="Expenses">
+            {expenses.length === 0 && (
+              <li className="text-muted-foreground">
+                {loaded ? 'No expenses yet.' : <LoadingRows label="Loading expenses…" />}
+              </li>
+            )}
+            {expenses.map((row) => {
+              const corrected =
+                row.correctsExpenseId === null ? undefined : byId.get(row.correctsExpenseId);
+              return (
+                <li key={row.id}>
+                  <Card className="gap-2 py-4">
+                    <CardContent className="flex flex-col gap-2 px-4">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <span className="min-w-0 flex-1 font-semibold wrap-break-word">
+                          {row.description}
+                        </span>
+                        <Badge variant={STATUS_VARIANT[row.status]}>{row.status}</Badge>
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {formatDate(row.expenseDate)} · {categoryLabel(row.category)}
+                      </div>
+                      <div className="text-lg font-semibold">{formatMoney(row.amountPoisha)}</div>
+                      <ExpenseNotes row={row} corrected={corrected} />
+                      <div>
+                        <ExpenseAction row={row} onChange={startChange} />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </li>
+              );
+            })}
+          </ul>
+          <Card className="hidden lg:flex">
             <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -251,21 +336,7 @@ export default function ManagerExpensesPage() {
                         <TableCell>{formatDate(row.expenseDate)}</TableCell>
                         <TableCell className="whitespace-normal">
                           {row.description}
-                          {row.status === 'Rejected' && row.decisionReason !== null && (
-                            <div className="text-sm text-bad">
-                              Committee: &quot;{row.decisionReason}&quot;
-                            </div>
-                          )}
-                          {corrected !== undefined && (
-                            <div className="text-sm text-muted-foreground">
-                              Linked to &quot;{corrected.description}&quot;
-                            </div>
-                          )}
-                          {row.editNote !== null && row.status === 'Waiting for approval' && (
-                            <div className="text-sm text-muted-foreground">
-                              Note: {row.editNote}
-                            </div>
-                          )}
+                          <ExpenseNotes row={row} corrected={corrected} />
                         </TableCell>
                         <TableCell>{categoryLabel(row.category)}</TableCell>
                         <TableCell className="text-right">
@@ -275,33 +346,7 @@ export default function ManagerExpensesPage() {
                           <Badge variant={STATUS_VARIANT[row.status]}>{row.status}</Badge>
                         </TableCell>
                         <TableCell>
-                          {row.status === 'Waiting for approval' && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => startChange(row, 'edit')}
-                            >
-                              Edit
-                            </Button>
-                          )}
-                          {row.status === 'Rejected' && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => startChange(row, 'resubmit')}
-                            >
-                              Resubmit
-                            </Button>
-                          )}
-                          {row.status === 'Approved' && row.correctsExpenseId === null && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => startChange(row, 'correct')}
-                            >
-                              Add correction
-                            </Button>
-                          )}
+                          <ExpenseAction row={row} onChange={startChange} />
                         </TableCell>
                       </TableRow>
                     );
@@ -316,10 +361,12 @@ export default function ManagerExpensesPage() {
           </p>
         </section>
 
-        <aside>
+        <aside aria-labelledby="expense-form-title" className="min-w-0">
           <Card>
             <CardContent className="flex flex-col gap-4">
-              <h2 className="text-lg font-semibold">{FORM_TITLES[mode.kind]}</h2>
+              <h2 id="expense-form-title" className="text-lg font-semibold">
+                {FORM_TITLES[mode.kind]}
+              </h2>
 
               <div className="flex flex-col gap-2">
                 <Label htmlFor="expense-amount">Amount (taka)</Label>

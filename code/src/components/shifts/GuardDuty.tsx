@@ -90,7 +90,7 @@ export function GuardDuty() {
     <div className="mx-auto w-full max-w-3xl space-y-5 p-4">
       <header>
         <h1 className="text-2xl font-bold">My shifts</h1>
-        <p className="text-sm text-gray-500">Your duty schedule for the next 7 days</p>
+        <p className="text-sm text-muted-foreground">Your duty schedule for the next 7 days</p>
       </header>
 
       {duty.noShiftToday && (
@@ -103,7 +103,9 @@ export function GuardDuty() {
         <h2 className="border-b p-4 font-semibold">Upcoming shifts</h2>
 
         {duty.shifts.length === 0 ? (
-          <p className="p-4 text-sm text-gray-500">No shifts scheduled in the next 7 days.</p>
+          <p className="p-4 text-sm text-muted-foreground">
+            No shifts scheduled in the next 7 days.
+          </p>
         ) : (
           <div>
             {duty.shifts.map((shift) => {
@@ -126,7 +128,7 @@ export function GuardDuty() {
                       {formatTime(shift.startsAt)} - {formatTime(shift.endsAt)}
                     </p>
                     {overnight && (
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-muted-foreground">
                         Ends next day · {formatDate(shift.endsAt)}
                       </p>
                     )}
@@ -142,7 +144,7 @@ export function GuardDuty() {
         )}
       </section>
 
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-muted-foreground">
         Only the manager can change shifts. Please ask your manager if you need a shift change.
       </p>
     </div>

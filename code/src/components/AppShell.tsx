@@ -53,7 +53,9 @@ export function AppShell({ role, children }: AppShellProps) {
           <p className="hidden flex-1 text-[22px] font-bold lg:block">{roleLabel}</p>
           <TopBarActions />
         </header>
-        <main className="flex w-full flex-1 flex-col gap-4 p-4 lg:max-w-295 lg:gap-5 lg:px-7 lg:py-6">
+        {/* Each page fills the width and may shrink below its content: a centred page (mx-auto) would otherwise size
+            itself to its widest control, like a month picker at 150% text, and push the screen sideways (NFR-23). */}
+        <main className="flex w-full flex-1 flex-col gap-4 p-4 lg:max-w-295 lg:gap-5 lg:px-7 lg:py-6 [&>*]:w-full [&>*]:min-w-0">
           {children}
         </main>
         <BottomNav role={role} label="Main" className="lg:hidden print:hidden!" />

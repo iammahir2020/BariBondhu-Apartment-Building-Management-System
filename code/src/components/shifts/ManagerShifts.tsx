@@ -219,9 +219,9 @@ export function ManagerShifts() {
               {duty.gaps.map((gap, index) => (
                 <div
                   key={`${gap.startsAt}-${index}`}
-                  className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4"
+                  className="rounded-lg border border-warn/40 bg-warn-bg p-4"
                 >
-                  <p className="font-medium text-amber-700 dark:text-amber-400">No guard planned</p>
+                  <p className="font-medium text-warn">No guard planned</p>
                   <p className="mt-1 text-sm">
                     {formatDateTime(gap.startsAt)} - {formatDateTime(gap.endsAt)}
                   </p>
@@ -285,7 +285,7 @@ export function ManagerShifts() {
               onChange={(event) => setGuardId(event.target.value)}
               disabled={loading || saving || guards.length === 0}
               required
-              className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+              className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm"
             >
               <option value="">Select a guard</option>
               {guards.map((guard) => (
@@ -300,7 +300,7 @@ export function ManagerShifts() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <label htmlFor="shift-start" className="text-sm font-medium">
                 Starts
               </label>
@@ -311,11 +311,11 @@ export function ManagerShifts() {
                 onChange={(event) => setStartsAt(event.target.value)}
                 disabled={saving}
                 required
-                className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm"
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <label htmlFor="shift-end" className="text-sm font-medium">
                 Ends
               </label>
@@ -326,7 +326,7 @@ export function ManagerShifts() {
                 onChange={(event) => setEndsAt(event.target.value)}
                 disabled={saving}
                 required
-                className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm"
               />
             </div>
           </div>

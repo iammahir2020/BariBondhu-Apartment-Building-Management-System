@@ -227,10 +227,10 @@ export default function CommitteeExpensesPage() {
                     value={reason}
                     onChange={(event) => setReason(event.target.value)}
                   />
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap gap-3">
                     <Button
                       variant="outline"
-                      className="h-12 grow"
+                      className="h-12 grow basis-32"
                       disabled={busy}
                       onClick={() => {
                         setRejectingId(null);
@@ -242,7 +242,7 @@ export default function CommitteeExpensesPage() {
                     </Button>
                     <Button
                       variant="destructive"
-                      className="h-12 grow"
+                      className="h-12 grow basis-32"
                       disabled={busy}
                       onClick={() => void reject(row)}
                     >
@@ -251,10 +251,10 @@ export default function CommitteeExpensesPage() {
                   </div>
                 </div>
               ) : (
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                   <Button
                     variant="outline"
-                    className="h-12 grow"
+                    className="h-12 grow basis-32"
                     disabled={busy}
                     onClick={() => {
                       setRejectingId(row.id);
@@ -265,7 +265,11 @@ export default function CommitteeExpensesPage() {
                   >
                     Reject
                   </Button>
-                  <Button className="h-12 grow" disabled={busy} onClick={() => void approve(row)}>
+                  <Button
+                    className="h-12 grow basis-32"
+                    disabled={busy}
+                    onClick={() => void approve(row)}
+                  >
                     Approve
                   </Button>
                 </div>
