@@ -1,6 +1,6 @@
 /**
- * Database adapter for guard-side guest pass checking and entry recording.
- * BB-1705, SG-02, SG-03.
+ * Database adapter for guard-side guest pass checking and entry recording, with the entry's audit log row
+ * (NFR-27). BB-1705, SG-02, SG-03.
  *
  * @author Tawhid Bin Moslim
  */
@@ -8,7 +8,8 @@
 import 'server-only';
 import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm';
 import type { Database } from '@/lib/db';
-import { blocks, flats, guestPasses, occupancies, visits } from '@/models';
+import { auditLogs, blocks, flats, guestPasses, occupancies, visits } from '@/models';
+import { entryAuditEntry } from '@/services/gateAudit';
 import type { GuestPassCheckRecord, GuestPassCheckStore } from '@/services/guestPassCheckService';
 import type {
   GuestPassEntryRecord,
@@ -100,7 +101,14 @@ export function databaseGuestPassGateStore(
           })
           .returning();
 
-        return visit ?? null;
+        if (!visit) return null;
+
+        // NFR-27: the audit entry is saved in the same transaction as the visit.
+        await tx
+          .insert(auditLogs)
+          .values(entryAuditEntry(visit, command.expectedGuestsUsed + command.guestsIn));
+
+        return visit;
       });
     },
   };

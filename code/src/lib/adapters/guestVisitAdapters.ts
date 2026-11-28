@@ -1,14 +1,15 @@
 /**
  * Database adapter for guest exits and the Visitors inside list (BB-1804, SG-04, SG-07). Guests out per entry are
  * the sum of its saved exits; an exit locks its pass's row and recounts before saving, so two guards can't check out
- * the same guests twice.
+ * the same guests twice. Each exit writes its audit log rows in the same transaction (NFR-27).
  *
  * @author Mahir Al Kamal
  */
 import 'server-only';
 import { eq, inArray, sql } from 'drizzle-orm';
 import type { Database } from '@/lib/db';
-import { blocks, flats, guestPasses, occupancies, visitExits, visits } from '@/models';
+import { auditLogs, blocks, flats, guestPasses, occupancies, visitExits, visits } from '@/models';
+import { exitAuditEntries } from '@/services/gateAudit';
 import {
   guestsInside,
   type GuestExitStore,
@@ -83,8 +84,8 @@ export function databaseGuestExitStore(db: Database): GuestExitStore {
           .from(guestPasses)
           .where(eq(guestPasses.id, command.passId))
           .for('update');
-        const inside = guestsInside((await visitCounts(tx, [command.passId])).map(toCount));
-        if (inside !== command.expectedInside) return false;
+        const counts = (await visitCounts(tx, [command.passId])).map(toCount);
+        if (guestsInside(counts) !== command.expectedInside) return false;
 
         await tx.insert(visitExits).values(
           command.parts.map((part) => ({
@@ -94,6 +95,18 @@ export function databaseGuestExitStore(db: Database): GuestExitStore {
             guardId: command.guardId,
           })),
         );
+
+        // NFR-27: one audit entry per visit, in the same transaction as the exit.
+        const outBefore = new Map(counts.map((visit) => [visit.visitId, visit.guestsOut]));
+        const entries = exitAuditEntries(
+          command.parts.map((part) => ({
+            ...part,
+            guestsOutBefore: outBefore.get(part.visitId) ?? 0,
+          })),
+          command.guardId,
+          command.exitedAt,
+        );
+        if (entries.length > 0) await tx.insert(auditLogs).values(entries);
         return true;
       });
     },
