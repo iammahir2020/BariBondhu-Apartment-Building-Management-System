@@ -13,27 +13,27 @@ Course project for CSE 451 Software Engineering, Autumn 2026, Independent Univer
 |---|---|---|
 | Mahir Al Kamal | 2632711 | Resident |
 | Jannatul Ferdus Nishi | 2231385 | Building Manager |
-| Tawhid Moslim | 2311428 | Security Guard |
+| Tawhid Bin Moslim | 2311428 | Security Guard |
 | Ayesha Siddiqa | 2211155 | Committee Member |
 | Adika Rahman | 2221975 | Maintenance Staff |
 
 ## Features
 
-Release 1 builds 15 of the 22 features in the SRS, three per member, each in the member's own user class (agreed
-20 Nov 2026).
+Each member took three features in their own user class (agreed 20 Nov 2026). This is what Release 1 delivered on
+28 Nov 2026:
 
-| Member | Features |
-|---|---|
-| Mahir Al Kamal | 16 Guest passes (RES-03) · 12 Report a fault (RES-02) · 6 View bill, pay online, receipt (RES-01) |
-| Tawhid Moslim | 17 Check a pass, record entry (SG-02, SG-03) · 18 Record exit, visitors inside (SG-04, SG-07) · 19 Guard shifts (BM-09, SG-05) |
-| Jannatul Ferdus Nishi | 5 Monthly bills (BM-03) · 13 Assign, close and reopen tickets (BM-06, BM-07) · 21 Announcements (BM-11, RES-08) |
-| Ayesha Siddiqa | 4 Charge rates (CM-01) · 9 Expenses and approval (BM-08, CM-02) · 10 Monthly fund summary (BM-12, RES-05) |
-| Adika Rahman | 14 Assigned tickets (MNT-01 to MNT-04) · 15 Report an extra problem (MNT-05) · 20 Emergency numbers (BM-10, SG-06) |
+| Member | Built | Left out of Release 1 |
+|---|---|---|
+| Mahir Al Kamal | 16 Guest passes (RES-03) · 12 Report a fault (RES-02) · 6 View bill, pay online, receipt (RES-01) · and, taken over for the demo, 18 Record exit, visitors inside (SG-04, SG-07) | |
+| Tawhid Bin Moslim | 17 Check a pass, record entry (SG-02, SG-03) · 19 Guard shifts (BM-09, SG-05) | 18 handed over to Mahir on 28 Nov |
+| Jannatul Ferdus Nishi | 5 Monthly bills (BM-03) · 13 Assign, close and reopen tickets (BM-06, BM-07) | 21 Announcements (BM-11, RES-08): table and demo data only |
+| Ayesha Siddiqa | 4 Charge rates (CM-01) · 9 Expenses and approval (BM-08, CM-02) · 10 Monthly fund summary (BM-12, RES-05) | |
+| Adika Rahman | 14 Assigned tickets (MNT-01 to MNT-04) · 20 Emergency numbers (BM-10, SG-06), with Mahir · 23 In-app notifications (shared) | 15 Report an extra problem (MNT-05): test cases only |
 
 Shared by everyone and built first: 1 Log in (RES-06, SG-01, BM-01, CM-05, MNT-06), with seed data standing in
-for 2 Building setup and 3 Accounts. Not built in Release 1: 7 Cash and bank claims, 8 Unpaid dues, 11 Committee
-dashboard, 22 Service feedback. Online payment (feature 6) uses a simulated gateway with the same flow as a real
-gateway sandbox (SRS v1.6); no real money moves.
+for 2 Building setup and 3 Accounts. Also not in Release 1: 7 Cash and bank claims, 8 Unpaid dues, 11 Committee
+dashboard, 22 Service feedback, and Bangla (moved to a later release in SRS v1.7). Online payment (feature 6) uses a
+simulated gateway with the same flow as a real gateway sandbox (SRS v1.6); no real money moves.
 
 ## Project links
 
@@ -108,9 +108,9 @@ can rebuild it.
 | 2026-10-15 | SRS with user stories | Done |
 | 2026-10-28 | Use case diagrams, use case narratives, state diagrams (4+ objects), DFD Level 0 | Done |
 | 2026-11-10 | Language, frameworks, coding standards, documentation tool, architectural pattern | Done |
-| 2026-11-28 | Two features per member built (story, UI, code, review, test) | In progress: shared skeleton and feature 1 (log in) built |
-| 2026-11-28 | Final report (12 sections) and GitHub Wiki, one page per section. Hard deadline, no extension | Not started |
-| 2026-11-29 | Project demonstration and viva | Not started |
+| 2026-11-28 | Two features per member built (story, UI, code, review, test) | Done: 14 features, more than 100 pull requests, 2,037 tests |
+| 2026-11-28 | Final report (12 sections) and GitHub Wiki, one page per section. Hard deadline, no extension | Done: every section on the wiki |
+| 2026-11-29 | Project demonstration and viva | Ready: demo at https://baribondhu.vercel.app |
 
 ## Diagrams
 
