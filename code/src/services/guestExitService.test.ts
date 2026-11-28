@@ -26,7 +26,7 @@ function visit(
 }
 
 function store(visits: PassVisitCount[] | null, saved = true) {
-  const recordExit = jest.fn(async (_command: RecordExitCommand) => saved);
+  const recordExit = jest.fn<Promise<boolean>, [RecordExitCommand]>(async () => saved);
   const fake: GuestExitStore = { visitsForPass: jest.fn(async () => visits), recordExit };
   return { fake, recordExit };
 }
