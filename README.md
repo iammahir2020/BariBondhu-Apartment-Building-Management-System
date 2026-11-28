@@ -41,16 +41,44 @@ gateway sandbox (SRS v1.6); no real money moves.
 - Wiki: see the **Wiki** tab of this repository
 - Code quality: [SonarQube Cloud](https://sonarcloud.io/project/overview?id=iammahir2020_BariBondhu-Apartment-Building-Management-System)
 
-## Run the app
+## Project setup
 
-The app is in [`code/`](code/). Its [README](code/README.md) is the developer guide: setup, environment
-variables, commands, demo accounts, folder layout, how to add a feature, and troubleshooting. In short, with
-Node.js 24 and the `.env.local` values from Mahir:
+The app is a Next.js project in [`code/`](code/). This is the short version; the full developer guide is in
+[`code/README.md`](code/README.md): every environment variable, all the commands, the demo accounts, the folder
+layout, how a request moves through the code, how to add a feature, and troubleshooting.
+
+**Try it without installing anything:** the demo runs at <https://baribondhu.vercel.app>.
+
+### What you need
+
+- **Node.js 24 LTS** (`code/.nvmrc` pins it; with nvm, run `nvm use` in `code/`) and npm
+- **Git**
+- **The values for `code/.env.local`**: the shared Supabase database, the email account and the demo password. They
+  are shared privately inside the team, never in the repository, because the repository is public.
+
+### Run it locally
 
 ```bash
-cd code
-npm install
-npm run dev
+git clone https://github.com/iammahir2020/BariBondhu-Apartment-Building-Management-System.git
+cd BariBondhu-Apartment-Building-Management-System/code
+npm install                  # also turns on the pre-commit hook
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
+```
+
+Open <http://localhost:3000> and log in with one of the demo accounts, for example `bb-resident1`, `bb-guard` or
+`bb-manager` (the password is `SEED_DEMO_PASSWORD` in `.env.local`). The shared database already has its tables and
+demo data, so there is no migration or seed step to start.
+
+### Check your changes
+
+Run these in `code/` before you push. The pull request check runs the same ones:
+
+```bash
+npm run lint        # ESLint
+npm run typecheck   # TypeScript
+npm test            # Jest unit tests
+npm run docs        # TypeDoc; fails if an export has no documentation comment
 ```
 
 ## Repository layout
