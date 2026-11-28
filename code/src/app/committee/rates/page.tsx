@@ -164,8 +164,9 @@ export default function CommitteeRatesPage() {
           {CHARGES.map(({ type, label }) => {
             const rate = current.find((row) => row.chargeType === type);
             return (
-              <div key={type} className="flex items-center gap-3">
-                <div className="grow">
+              // Wraps at large text sizes, so the amount box drops under its label instead of off the screen (NFR-23).
+              <div key={type} className="flex flex-wrap items-center gap-3">
+                <div className="min-w-0 grow basis-40">
                   <Label htmlFor={`rate-${type}`} className="text-base font-semibold">
                     {label}
                   </Label>
@@ -174,7 +175,7 @@ export default function CommitteeRatesPage() {
                 <Input
                   id={`rate-${type}`}
                   inputMode="decimal"
-                  className="h-12 w-32 text-right font-bold"
+                  className="h-12 w-full text-right font-bold sm:w-32"
                   value={inputs[type]}
                   onChange={(event) => setInputs({ ...inputs, [type]: event.target.value })}
                 />
